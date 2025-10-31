@@ -1,0 +1,29 @@
+extends layout
+block content
+  h1= title
+  form(method='POST')
+    .form-group
+      label(for='book') Book
+      select#book(name='book', required)
+        option(value='') -- select book --
+        each b in book_list
+          option(value=b._id selected=(bookinstance.book && bookinstance.book.toString()===b._id.toString()))= b.title
+    .form-group
+      label(for='imprint') Imprint
+      input#imprint(type='text', name='imprint', required value=(bookinstance.imprint || ''))
+    .form-group
+      label(for='status') Status
+      select#status(name='status')
+        option(value='Maintenance' selected=(bookinstance.status==='Maintenance')) Maintenance
+        option(value='Available' selected=(bookinstance.status==='Available')) Available
+        option(value='Loaned' selected=(bookinstance.status==='Loaned')) Loaned
+        option(value='Reserved' selected=(bookinstance.status==='Reserved')) Reserved
+    .form-group
+      label(for='due_back') Due back
+      input#due_back(type='date', name='due_back', value=(bookinstance.due_back ? bookinstance.due_back.toISOString().slice(0,10) : ''))
+    button.btn.btn-primary(type='submit') Submit
+  if errors
+    ul
+      each e in errors
+        li= e.msg
+

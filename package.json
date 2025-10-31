@@ -1,0 +1,26 @@
+{
+  "name": "local-library",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node ./bin/www",
+    "populate": "node populatedb.js"
+  },
+  "dependencies": {
+    "compression": "^1.8.1",
+    "cookie-parser": "~1.4.4",
+    "debug": "~2.6.9",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "express-validator": "^7.2.1",
+    "helmet": "^8.1.0",
+    "http-errors": "~1.6.3",
+    "luxon": "^3.7.2",
+    "mongoose": "^8.19.1",
+    "morgan": "^1.10.1",
+    "pug": "^2.0.4"
+  },
+  "engines": {
+    "node": ">=18 <23"
+  }
+}

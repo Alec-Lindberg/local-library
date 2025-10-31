@@ -1,0 +1,14 @@
+extends layout
+
+block content
+  h2 Library Home
+  if data
+    ul
+      li Books: #{data.book_count}
+      li Book Copies: #{data.book_instance_count}
+      li Available Copies: #{data.book_instance_available_count}
+      li Authors: #{data.author_count}
+      li Genres: #{data.genre_count}
+  else
+    p No data available yet.
+

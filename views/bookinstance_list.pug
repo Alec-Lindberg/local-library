@@ -1,0 +1,20 @@
+extends layout
+
+block content
+  h1 Book Instance List
+
+  // create link
+  p
+    a(href='/catalog/bookinstance/create') + Create new book instance
+
+  if bookinstance_list && bookinstance_list.length
+    ul
+      each bi in bookinstance_list
+        li
+          a(href=bi.url)= bi.book ? bi.book.title : 'Unknown title'
+          |  — #{bi.imprint} — Status: #{bi.status}
+          if bi.due_back_formatted
+            |  (Due: #{bi.due_back_formatted})
+  else
+    p No book instances found.
+

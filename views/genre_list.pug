@@ -1,0 +1,17 @@
+extends layout
+
+block content
+  h1 Genre List
+
+  // helper link to the create form
+  p
+    a(href='/catalog/genre/create') + Create new genre
+
+  if genre_list && genre_list.length
+    ul
+      each g in genre_list
+        li
+          a(href=g.url)= g.name
+  else
+    p No genres found.
+

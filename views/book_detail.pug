@@ -1,0 +1,42 @@
+extends layout
+
+block content
+  h1= book.title
+
+  p
+    | Author:
+    | 
+    a(href=book.author.url)= book.author.name
+
+  if book.summary
+    p Summary: #{book.summary}
+  if book.isbn
+    p ISBN: #{book.isbn}
+
+  if book.genre && book.genre.length
+    p
+      | Genres:
+      | 
+      each g, i in book.genre
+        a(href=g.url)= g.name
+        if i < book.genre.length - 1
+          | , 
+
+  // Action links
+  p
+    a(href=`/catalog/book/${book._id}/update`) Update this book
+    |  · 
+    a(href=`/catalog/book/${book._id}/delete`) Delete this book
+
+  if book_instances && book_instances.length
+    h3 Copies
+    ul
+      each bi in book_instances
+        li
+          a(href=bi.url)= bi.imprint
+          |  — #{bi.status}
+          if bi.due_back_formatted
+            |  (Due: #{bi.due_back_formatted})
+  else
+    p No copies for this title.
+

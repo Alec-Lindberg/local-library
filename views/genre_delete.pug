@@ -1,0 +1,19 @@
+extends layout
+block content
+  h1 Delete Genre: #{genre.name}
+
+  if books.length
+    p This genre is used by the following books and cannot be deleted:
+    ul
+      each b in books
+        li
+          a(href=b.url)= b.title
+          |  — #{b.author ? b.author.name : ''}
+    p
+      a(href='/catalog/genres') Back to list
+  else
+    p Are you sure you want to delete this genre?
+    form(method='POST')
+      input(type='hidden', name='genreid', value=genre._id)
+      button.btn.btn-danger(type='submit') Delete
+      a.btn(href=genre.url) Cancel

@@ -1,0 +1,30 @@
+extends layout
+block content
+  h1= title
+  form(method='POST')
+    .form-group
+      label(for='title') Title
+      input#title(type='text', name='title', required value=(book.title || ''))
+    .form-group
+      label(for='author') Author
+      select#author(name='author', required)
+        option(value='') -- select author --
+        each a in authors
+          option(value=a._id selected=(book.author && (book.author.toString()===a._id.toString()))) #{a.family_name}, #{a.first_name}
+    .form-group
+      label(for='summary') Summary
+      textarea#summary(name='summary')= book.summary || ''
+    .form-group
+      label(for='isbn') ISBN
+      input#isbn(type='text', name='isbn', required value=(book.isbn || ''))
+    fieldset
+      legend Genres
+      each g in genres
+        .form-check
+          input.form-check-input(type='checkbox', id='g-'+g._id, name='genre', value=g._id checked=g.checked)
+          label.form-check-label(for='g-'+g._id)= g.name
+    button.btn.btn-primary(type='submit') Submit
+  if errors
+    ul
+      each e in errors
+        li= e.msg

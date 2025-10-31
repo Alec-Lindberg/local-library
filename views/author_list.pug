@@ -1,0 +1,17 @@
+extends layout
+block content
+  h1 Author List
+  p: a(href='/catalog/author/create') + Create new author
+  // … rest of the list …
+  
+  h2 Author List
+  if author_list && author_list.length
+    ul
+      each author in author_list
+        li
+          a(href=author.url)= author.name
+          if author.lifespan
+            |  (#{author.lifespan})
+  else
+    p No authors found.
+

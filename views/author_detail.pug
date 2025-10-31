@@ -1,0 +1,24 @@
+extends layout
+
+block content
+  h1= author.name
+
+  if author.lifespan
+    p Lifespan: #{author.lifespan}
+
+  // Action links (Update/Delete)
+  p
+    a(href=`/catalog/author/${author._id}/update`) Update this author
+    |  · 
+    a(href=`/catalog/author/${author._id}/delete`) Delete this author
+
+  if author_books && author_books.length
+    h3 Books
+    ul
+      each b in author_books
+        li
+          a(href=b.url)= b.title
+  else
+    p No books by this author.
+
+

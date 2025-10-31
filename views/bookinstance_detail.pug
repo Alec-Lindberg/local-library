@@ -1,0 +1,23 @@
+extends layout
+
+block content
+  h1 Copy: #{bookinstance.book ? bookinstance.book.title : 'Unknown'}
+
+  // Action links (Update/Delete this copy)
+  p
+    a(href=`/catalog/bookinstance/${bookinstance._id}/update`) Update this copy
+    |  · 
+    a(href=`/catalog/bookinstance/${bookinstance._id}/delete`) Delete this copy
+
+  p Imprint: #{bookinstance.imprint}
+  p Status: #{bookinstance.status}
+
+  if bookinstance.due_back_formatted
+    p Due back: #{bookinstance.due_back_formatted}
+
+  if bookinstance.book
+    p
+      | Book: 
+      a(href=bookinstance.book.url)= bookinstance.book.title
+
+
